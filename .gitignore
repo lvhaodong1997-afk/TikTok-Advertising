@@ -1,0 +1,17 @@
+__pycache__/
+.pytest_cache/
+.playwright-cli/
+.venv/
+venv/
+profiles/
+logs/
+*.pyc
+build/
+dist/
+release/
+runtime/
+tools/
+output/
+recovered/
+config/task.yaml
+*.spec

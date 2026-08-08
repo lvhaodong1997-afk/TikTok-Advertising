@@ -1,0 +1,73 @@
+task:
+  name: TikTok Ads Monitor
+  workflow: tiktok_ads
+  target_url: https://ads.tiktok.com/i18n/manage/campaign?aadvid=YOUR_AADVID
+  check_interval_seconds: 10
+  dry_run: false
+
+browser:
+  headless: false
+  channel: chrome
+  profile_dir: profiles/chrome-browser
+  timeout_seconds: 600
+  cleanup_cache_on_start: false
+  cache_retention_hours: 24
+
+logging:
+  retention_hours: 24
+
+tiktok_ads:
+  date_range_days: 7
+  include_today: true
+  follower_cost_close_threshold: 45
+  bulk_close_campaign_filter: ""
+  bulk_close_follower_cost_threshold: 45
+  bulk_close_low_spend_rule_enabled: true
+  bulk_close_next_run_delay_seconds: 120
+  recharge_guard_enabled: true
+  recharge_url: https://tt-biz-adm.newrate.net/account
+  recharge_cooldown_minutes: 30
+  recharge_wait_poll_seconds: 30
+  recharge_wait_timeout_minutes: 0
+  recharge_detection_keywords:
+    - ACCOUNT_BALANCE_USED_UP
+    - CAMPAIGN_BUDGET_EXCEEDED
+    - ACCOUNT_BALANCE_INSUFFICIENT
+  max_adgroups_per_campaign: 10
+  enable_campaign_paid_follow_close: false
+  campaign_paid_follow_close_threshold: 10600
+  close_when_switch_unknown: true
+  enable_adgroup_copy_publish: false
+  copy_top_adgroups_per_campaign: 3
+  copy_top3_schedule_enabled: false
+  copy_top3_schedule_interval_minutes: 60
+  force_simplified_chinese: true
+  language_switch_timeout_seconds: 60
+  adgroup_copy_interval_small_campaigns: 10
+  adgroup_copy_interval_medium_campaigns: 35
+  adgroup_copy_interval_large_campaigns: 50
+  adgroup_copy_small_campaign_max: 9
+  adgroup_copy_medium_campaign_max: 15
+  navigate_in_dry_run: true
+  close_cooldown_seconds: 0
+  confirm_texts:
+    - CONFIRM
+    - CLOSE
+    - PAUSE
+
+safety:
+  max_actions_per_day: 2000
+  max_failures_before_pause: 3
+  auto_restart_on_failures: true
+  workflow_recovery_delay_seconds: 30
+  pause_on_login_required: true
+  login_wait_poll_seconds: 5
+  login_wait_timeout_seconds: 0
+  target_ready_wait_timeout_seconds: 0
+  screenshot_before_action: true
+  screenshot_after_action: true
+  login_required_keywords:
+    - LOGIN
+    - VERIFICATION_CODE
+    - CAPTCHA
+    - RELOGIN
